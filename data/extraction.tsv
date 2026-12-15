@@ -1,0 +1,61 @@
+field	text	expected
+email	문의는 user@domain.com으로 보내세요.	user@domain.com
+email	담당자 주소는 user.name@sub.domain.co.kr입니다.	user.name@sub.domain.co.kr
+email	<qa+dev@EXAMPLE.ORG>로 접수합니다.	qa+dev@example.org
+email	아카이브: team_1@a-b.net.	team_1@a-b.net
+email	재전송은 TEST@EXAMPLE.COM 또는 office@example.org로.	TEST@example.com|office@example.org
+email	로그 수신 계정은 cs-4@demo.io입니다.	cs-4@demo.io
+email	사서함(dev.team@lab.example.edu)을 확인해 주세요.	dev.team@lab.example.edu
+email	회원 ID는 33@shop.kr입니다.	33@shop.kr
+email	접수처는 a.b+c@x.example.travel!	a.b+c@x.example.travel
+email	잘못된 주소 a..b@example.org는 반려합니다.	
+email	한글 계정 고객@domain.com도 접수합니다.	고객@domain.com
+email	별칭 o'neil@example.org로 발송했습니다.	o'neil@example.org
+phone	휴대폰은 010-1234-5678입니다.	010-1234-5678
+phone	대표 전화 02-123-4567로 문의하세요.	02-123-4567
+phone	경기 지점(031-1234-5678)이 닫혔어요.	031-1234-5678
+phone	상담 번호 01012345678 입력 완료.	010-1234-5678
+phone	사무실로 02 2345 6789 전화를 주세요.	02-2345-6789
+phone	인터넷 전화 070.3456.7890 이용 가능.	070-3456-7890
+phone	예전 번호는 011-123-4567이었어요.	011-123-4567
+phone	부산은 051-222-3456, 제주는 064-555-1234입니다.	051-222-3456|064-555-1234
+phone	팩스 번호 0421234567로 보내 주세요.	042-123-4567
+phone	번호 010-12-345는 너무 짧습니다.	
+phone	공일공-일이삼사-오육칠팔로 연락해 주세요.	010-1234-5678
+phone	해외에서 +82 10 1234 5678로 걸어 주세요.	010-1234-5678
+date	일정은 2024년 1월 15일입니다.	2024-01-15
+date	등록 마감은 2024/01/15 자정입니다.	2024-01-15
+date	2024-01-15에 배송합니다.	2024-01-15
+date	방학 시작일은 2025.7.1입니다.	2025-07-01
+date	윤일인 2024년2월29일에 만나요.	2024-02-29
+date	접수는 2023/9/1부터 2023/9/3까지입니다.	2023-09-01|2023-09-03
+date	생산일 2021-8-7을 확인했습니다.	2021-08-07
+date	새해 첫날(2000.01.01)을 기억합니다.	2000-01-01
+date	일시는 2030년 12월 31일로 변경합니다.	2030-12-31
+date	2025-02-29는 달력에 없습니다.	
+date	회의록 제목에 20240816이라는 날짜가 있어요.	2024-08-16
+date	계약일은 15 Jan 2024로 적었습니다.	2024-01-15
+money	관람료는 10,000원입니다.	10000
+money	총 예산은 1억 2천만원 예정입니다.	120000000
+money	해외 결제 금액은 $100입니다.	100
+money	교재비 25000 원을 입금했어요.	25000
+money	쿠폰 적용 후 ₩3,500 결제 완료.	3500
+money	환불액은 3만 5천 원이네요.	35000
+money	첫 주문은 0원, 이후 2만원입니다.	0|20000
+money	총액 2억 3456만 7천890원으로 기록했습니다.	234567890
+money	선물은 $1,200 정도면 될까요?	1200
+money	상품 번호 12345는 가격이 아닙니다.	
+money	간식값은 오천원입니다.	5000
+money	월세는 1.5만원이라네요.	15000
+url	링크 <https://www.example.com/path?query=value>를 확인하세요.	https://www.example.com/path?query=value
+url	http://EXAMPLE.ORG에 공지했습니다.	http://example.org
+url	예약은 www.example.co.kr에서 가능합니다.	https://www.example.co.kr
+url	문의 페이지는 https://lab.example.org:8443/help입니다.	https://lab.example.org:8443/help
+url	목차 https://docs.example.net/a#part2 참조.	https://docs.example.net/a#part2
+url	두 주소는 http://a.kr 및 https://b.org/입니다.	http://a.kr|https://b.org/
+url	사진은 https://images.example.org/a-b_2.jpeg.	https://images.example.org/a-b_2.jpeg
+url	신청 링크(https://apply.example.com/?a=1&b=2)입니다.	https://apply.example.com/?a=1&b=2
+url	검색은 https://find.example.org/q%20x 로.	https://find.example.org/q%20x
+url	미완성 링크 https:// 는 작동하지 않습니다.	
+url	국문 안내 https://example.com/공지 에 접속하세요.	https://example.com/공지
+url	로컬 주소 http://127.0.0.1:8000/ 를 적었습니다.	http://127.0.0.1:8000/
