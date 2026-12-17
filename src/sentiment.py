@@ -42,6 +42,15 @@ AFTER = re.compile(r"하?(?:지|진|지는|지도|지가|지만은)\s*(?:않았|
 BEFORE = re.compile(r"^(?:안|못)(?=[가-힣])")
 
 
+def _count_negations(suffix):
+    """Count up to two negators immediately following a predicate."""
+    count = 0
+    while count < 2 and (match := AFTER.match(suffix)):
+        count += 1
+        suffix = suffix[match.end():].lstrip()
+    return count
+
+
 def analyze(text, *, modifiers=True, context=True):
     if context and IRONY.search(text):
         return {"score": -2, "label": 0, "terms": [{"irony": -2}]}
@@ -67,15 +76,9 @@ def analyze(text, *, modifiers=True, context=True):
         if match:
             word = match.group()
             base = WORDS[word][0]
-            tail = " ".join(tokens[i:i + 4])
-            # Only count negators adjacent to this predicate, up to two levels deep.
-            suffix = tail[tail.index(word) + len(word):].lstrip()
-            for _ in range(2):
-                after = AFTER.match(suffix)
-                if not after:
-                    break
-                neg += 1
-                suffix = suffix[after.end():].lstrip()
+            ending = match.string[match.end():]
+            suffix = " ".join([ending, *tokens[i + 1:i + 4]]).lstrip()
+            neg += _count_negations(suffix)
             value = base * (-1) ** neg * weight if modifiers else base
             terms.append({"word": word, "base": base, "negations": neg, "weight": weight, "value": value})
         weight, neg = 1, 0

@@ -61,13 +61,13 @@ def extraction_metrics():
     with (DATA / "extraction.tsv").open(encoding="utf8") as file:
         for line, row in enumerate(csv.DictReader(file, delimiter="\t"), 2):
             found = extract(row["text"])
+            expected = row["expected"]
+            answers = Counter(expected.split("|")) if expected else Counter()
             for field in FIELDS:
-                gold = Counter()
-                if field == row["field"] and row["expected"]:
-                    gold.update(row["expected"].split("|"))
+                gold = answers if field == row["field"] else Counter()
                 predicted = Counter(map(str, found[field]))
-                tp = sum((gold & predicted).values())
-                totals[field].update(tp=tp, fp=sum(predicted.values()) - tp, fn=sum(gold.values()) - tp)
+                tp = (gold & predicted).total()
+                totals[field].update(tp=tp, fp=predicted.total() - tp, fn=gold.total() - tp)
                 if gold != predicted:
                     errors.append(dict(line=line, field=field, gold=list(gold.elements()), found=found[field]))
     for counts in totals.values():
@@ -125,11 +125,13 @@ def evaluate(split=DEFAULT_SPLIT, ratings=DEFAULT_RATINGS):
     for group in groups:
         rng.shuffle(group)
     ordered = [row for pair in zip(*groups) for row in pair]
-    models = {f"tfidf_{n}": list(tfidf(ordered[:n], test)) for n in (10, 100, 1000, 1600)}
+    sentiment = {name: metrics(test, predictions) for name, predictions in rules.items()}
+    for n in (10, 100, 1000, 1600):
+        sentiment[f"tfidf_{n}"] = metrics(test, tfidf(ordered[:n], test))
     return {
         "split_sha256": hashlib.sha256(Path(split).read_bytes()).hexdigest(),
         "extraction": extraction_metrics(),
-        "sentiment": {k: metrics(test, p) for k, p in {**rules, **models}.items()},
+        "sentiment": sentiment,
         "changed": [row[0] for i, row in enumerate(test) if rules["lexicon"][i] != rules["modifiers"][i]],
         "errors": [row[0] for i, row in enumerate(test) if row[2] != rules["full"][i]],
     }
